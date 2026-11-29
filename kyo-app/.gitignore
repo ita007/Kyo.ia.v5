@@ -1,0 +1,5 @@
+node_modules/
+android/
+dist/
+assets/
+capacitor.config.json

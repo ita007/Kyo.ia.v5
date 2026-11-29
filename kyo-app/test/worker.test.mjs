@@ -1,0 +1,25 @@
+import assert from 'node:assert';
+import worker from '../relay/worker.js';
+const env = { GEMINI_KEY: 'secret' };
+const post = (body, h = {}) => new Request('https://r.dev/', { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(body) });
+let calls = [];
+globalThis.fetch = async (url, init) => {
+  calls.push(url);
+  assert.strictEqual(init.headers['x-goog-api-key'], 'secret');
+  if (calls.length === 1) return new Response('{"error":{"message":"high demand"}}', { status: 503 });
+  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Salut' }] } }] }));
+};
+let r = await worker.fetch(post({ system: 's', contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }, { 'x-kyo-device': 'a' }), env);
+let j = await r.json();
+assert.strictEqual(j.text, 'Salut'); assert.strictEqual(calls.length, 2, 'repli de modèle');
+assert.strictEqual(r.headers.get('access-control-allow-origin'), '*');
+r = await worker.fetch(post({ contents: [] }), env); assert.strictEqual(r.status, 400);
+r = await worker.fetch(post({ contents: [{ role: 'user', parts: [{ text: 'x' }] }] }), {}); j = await r.json(); assert.strictEqual(j.error.code, 'config');
+globalThis.fetch = async () => new Response('{}', { status: 403 });
+r = await worker.fetch(post({ contents: [{ role: 'user', parts: [{ text: 'x' }] }] }, { 'x-kyo-device': 'b' }), env); j = await r.json(); assert.strictEqual(j.error.code, 'config');
+globalThis.fetch = async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] } }] }));
+let last;
+for (let i = 0; i < 16; i++) last = await worker.fetch(post({ contents: [{ role: 'user', parts: [{ text: 'x' }] }] }, { 'x-kyo-device': 'spam' }), { GEMINI_KEY: 'k', LIMIT: '15' });
+assert.strictEqual(last.status, 429, 'limite par téléphone');
+r = await worker.fetch(new Request('https://r.dev/', { method: 'GET' }), env); assert.strictEqual((await r.json()).ready, true);
+console.log('Serveur relais : tests OK');

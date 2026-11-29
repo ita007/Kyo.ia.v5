@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button class="icon" id="menu" type="button" aria-label="Menu" title="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg>
+      </button>
+      <div class="who">
+        <h1 id="title">Chat</h1>
+        <p id="status" hidden></p>
+      </div>
+      <div class="right">
+      <button class="icon" id="newtop" type="button" aria-label="Nouvelle discussion" title="Nouvelle discussion">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      </button>
+      <button class="icon" id="theme" type="button" aria-label="Changer le thème" title="Thème">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      </div>
+    </header>
+    <div class="banner" id="banner" role="alert" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>
+      <span>Pas de connexion internet. Les calculs, notes et l'heure marchent toujours.</span>
+    </div>
+    <div class="threadwrap">
+      <main id="thread" role="log" aria-live="polite"></main>
+      <button class="down" id="down" type="button" aria-label="Aller en bas" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="attach" id="attach" hidden></div>
+      <div class="menu" id="cammenu" hidden>
+        <button type="button" id="pickcam">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          Appareil photo
+        </button>
+        <button type="button" id="pickgal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          Galerie
+        </button>
+        <button type="button" id="pickpdf">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Document PDF
+        </button>
+      </div>
+      <div class="composer">
+        <button class="cam" id="cam" type="button" aria-label="Ajouter une photo ou un PDF" title="Ajouter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="Écrivez un message…" aria-label="Message" enterkeyhint="send" autocapitalize="sentences"></textarea>
+        <button class="mic" id="mic" type="button" aria-label="Parler" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button class="send" id="send" type="submit" aria-label="Envoyer">
+          <svg class="i-send" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <svg class="i-stop" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+        </button>
+      </div>
+      <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fileGal" accept="image/*" hidden>
+      <input type="file" id="filePdf" accept="application/pdf,.pdf" hidden>
+    </form>
+  </div>
+
+  <div class="sheet left" id="drawer" hidden>
+    <aside class="drawer" aria-label="Menu">
+      <div class="dhead"><h2>Discussions</h2><button type="button" class="plain" id="dclose">Fermer</button></div>
+      <button type="button" class="primary" id="newchat">+ Nouvelle discussion</button>
+      <label for="mode">Mode de cette discussion</label>
+      <select id="mode"></select>
+      <p class="hint" id="modehint"></p>
+      <div class="row">
+        <button type="button" class="plain" id="clear">Vider</button>
+        <button type="button" class="plain" id="opensettings">Réglages</button>
+        <button type="button" class="plain" id="openabout">À propos</button>
+      </div>
+      <ul id="chatlist"></ul>
+    </aside>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <form class="panel" id="aiform" autocomplete="off">
+      <div class="dhead"><h2>Réglages</h2><button type="button" id="aiclose" class="plain">Fermer</button></div>
+      <h3>Apparence</h3>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Couleur"></div>
+      <h3>Mémoire et voix</h3>
+      <label for="about">Ce que kyo.ia doit savoir sur vous</label>
+      <textarea id="about" rows="3" placeholder="Ex : Je m'appelle Marie, j'étudie la médecine, explique-moi simplement."></textarea>
+      <label class="check" id="speakrow" for="speak"><input type="checkbox" id="speak"> Lire les réponses à voix haute</label>
+      <h3>Connexion à l'IA</h3>
+      <p class="hint" id="relayinfo"></p>
+      <details id="keybox">
+        <summary>Utiliser ma propre clé (facultatif)</summary>
+        <label for="provider">Fournisseur</label>
+        <select id="provider">
+          <option value="gemini">Google Gemini (offre gratuite)</option>
+          <option value="claude">Claude (Anthropic, payant)</option>
+        </select>
+        <label for="key">Clé API</label>
+        <input type="password" id="key" placeholder="Collez votre clé ici" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <label for="model">Modèle (laissez vide pour le choix automatique)</label>
+        <input type="text" id="model" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p class="hint" id="keyhelp"></p>
+        <div class="row">
+          <button type="submit" class="primary">Enregistrer et tester</button>
+          <button type="button" class="plain" id="keyoff">Retirer ma clé</button>
+        </div>
+      </details>
+      <p class="result" id="aistatus" role="status"></p>
+    </form>
+  </div>
+
+  <div class="sheet" id="aboutsheet" hidden>
+    <div class="panel about">
+      <div class="dhead"><h2>À propos</h2><button type="button" class="plain" id="aboutclose">Fermer</button></div>
+      <div class="aboutid">
+        <div class="logo sm" id="aboutlogo"></div>
+        <div><b id="aboutname">kyo.ia</b><small id="aboutver"></small></div>
+      </div>
+      <ul class="facts">
+        <li>Réponses générées par Google Gemini. Elles peuvent contenir des erreurs.</li>
+        <li>Recherche : Wikipédia, avec les sources affichées.</li>
+        <li>Vos discussions, notes et réglages restent sur ce téléphone. Les questions envoyées à l'IA passent par internet.</li>
+        <li>Calculs, notes, heure et date marchent sans internet.</li>
+      </ul>
+      <p class="hint" id="aboutauthor"></p>
+      <button type="button" class="plain danger" id="wipe">Effacer toutes mes données</button>
+    </div>
+  </div>
+
+  <div class="onboard" id="onboard" hidden>
+    <div class="obox">
+      <div class="logo" id="oblogo"></div>
+      <h2>Bienvenue sur <span id="obname">kyo.ia</span></h2>
+      <p class="lead">Votre assistant personnel, en français.</p>
+      <ul class="feats">
+        <li><b>Posez toutes vos questions</b><small>Cours, conseils, rédaction, traduction…</small></li>
+        <li><b>Photos et PDF</b><small>Un exercice, un document, une plante : envoyez-le avec le bouton +</small></li>
+        <li><b>Recherche avec sources</b><small>Des réponses vérifiables, avec les liens</small></li>
+        <li><b>Voix</b><small>Dictez avec le micro, écoutez les réponses</small></li>
+      </ul>
+      <button type="button" class="primary big" id="obgo">Commencer</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="search.js"></script>
+  <script src="md.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
